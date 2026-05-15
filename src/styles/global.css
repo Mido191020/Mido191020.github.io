@@ -279,7 +279,7 @@ body {
 .markdown blockquote { @apply py-4 border-l-4 border-phosphor pl-4 italic text-bone bg-steel/30 backdrop-blur-lg mb-8 rounded-r-lg; }
 .markdown blockquote p { @apply mb-0; }
 .markdown :not(pre)>code { @apply px-2 py-0.5 bg-steel rounded-md text-phosphor font-mono text-base; }
-.markdown pre { @apply w-full h-full px-8 py-12; }
+.markdown pre { @apply w-full px-8 py-8; }
 .markdown strong { @apply font-bold text-bone; }
 .code-block-efe { @apply w-full rounded-lg h-auto overflow-hidden my-8; }
 .copy-code svg { @apply size-5; }
