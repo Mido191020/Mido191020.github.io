@@ -1,0 +1,36 @@
+{
+  "systems": [
+    { "name": "C", "level": "Advanced" },
+    { "name": "C++", "level": "Advanced" },
+    { "name": "Memory Management", "level": "Advanced" },
+    { "name": "Virtual Memory / TLBs", "level": "Advanced" },
+    { "name": "CPU Scheduling", "level": "Advanced" },
+    { "name": "Computer Architecture", "level": "Intermediate" }
+  ],
+  "backend": [
+    { "name": "Node.js", "level": "Advanced" },
+    { "name": "Express", "level": "Advanced" },
+    { "name": "REST API Design", "level": "Advanced" },
+    { "name": "Python Flask", "level": "Intermediate" },
+    { "name": "Async I/O", "level": "Intermediate" }
+  ],
+  "networking": [
+    { "name": "DNS Wire Format", "level": "Intermediate" },
+    { "name": "UDP/TCP Sockets", "level": "Intermediate" },
+    { "name": "Binary Protocol Parsing", "level": "Intermediate" }
+  ],
+  "databases": [
+    { "name": "PostgreSQL", "level": "Intermediate" },
+    { "name": "MongoDB", "level": "Intermediate" },
+    { "name": "SQL Server", "level": "Intermediate" },
+    { "name": "Pinecone", "level": "Intermediate" }
+  ],
+  "tools": [
+    { "name": "Git/GitHub", "level": "Advanced" },
+    { "name": "Open Source Workflow", "level": "Intermediate" },
+    { "name": "Linux", "level": "Intermediate" },
+    { "name": "CMake", "level": "Intermediate" },
+    { "name": "GDB/Valgrind", "level": "Intermediate" },
+    { "name": "Vercel", "level": "Intermediate" }
+  ]
+}

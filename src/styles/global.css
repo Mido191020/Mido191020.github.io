@@ -1,0 +1,436 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* ── Typography ── */
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-body: 'Outfit', system-ui, sans-serif;
+
+  /* ── Color Palette ── */
+  --color-abyss: #111118;
+  --color-steel: #1C1C2B;
+  --color-steel-light: #2A2A40;
+  --color-phosphor: #5CE0D6;
+  --color-phosphor-dim: #5CE0D633;
+  --color-phosphor-glow: #5CE0D618;
+  --color-phosphor-soft: #5CE0D610;
+  --color-alert: #F06449;
+  --color-terminal: #72F5B0;
+  --color-terminal-dim: #72F5B033;
+  --color-amber: #F5C842;
+  --color-bone: #E2DFD8;
+  --color-ash: #9E9BAE;
+  --color-smoke: #2E2E45;
+
+  /* ── Animations ── */
+  --animate-flicker: flicker 4s infinite;
+  --animate-scan: scan 8s linear infinite;
+  --animate-type: type 2.5s steps(40, end);
+  --animate-blink: blink 0.75s step-end infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.6s ease-out both;
+  --animate-fade-in: fade-in 0.8s ease-out both;
+  --animate-slide-in-left: slide-in-left 0.5s ease-out both;
+  --animate-boot-line: boot-line 0.3s ease-out both;
+
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    3% { opacity: 0.92; }
+    6% { opacity: 1; }
+    50% { opacity: 0.97; }
+    53% { opacity: 0.92; }
+    56% { opacity: 1; }
+  }
+  @keyframes scan {
+    0% { background-position: 0 -100vh; }
+    35%, 100% { background-position: 0 100vh; }
+  }
+  @keyframes type {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+  @keyframes blink {
+    50% { border-color: transparent; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 5px var(--color-phosphor-dim); }
+    50% { box-shadow: 0 0 15px var(--color-phosphor-dim), 0 0 30px var(--color-phosphor-glow); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slide-in-left {
+    from { opacity: 0; transform: translateX(-16px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes boot-line {
+    from { opacity: 0; transform: translateX(-8px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+}
+
+/* ── Global Resets ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+::selection {
+  background: rgba(92, 224, 214, 0.25);
+  color: #E2DFD8;
+}
+
+* {
+  scrollbar-color: #5CE0D633 #1C1C2B;
+  scrollbar-width: thin;
+}
+
+body {
+  @apply font-body;
+  background-color: #111118;
+  color: #E2DFD8;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ── Glass Cards — DARK (default) ── */
+.glass-card {
+  background: rgba(17, 17, 24, 0.5);
+  backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.15), 0 2px 4px -1px rgba(0,0,0,0.1);
+}
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 20px -4px rgba(0,0,0,0.2);
+  transform: translateY(-2px);
+}
+
+/* ── Scanlines ── */
+.scanlines::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0,0,0,0.015) 3px,
+    rgba(0,0,0,0.015) 6px
+  );
+}
+
+/* ── Status dot ── */
+.status-dot {
+  @apply inline-block w-2 h-2 rounded-full bg-terminal;
+  box-shadow: 0 0 6px var(--color-terminal), 0 0 10px var(--color-terminal-dim);
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+/* ── Text glow ── */
+.text-glow {
+  text-shadow: 0 0 8px var(--color-phosphor-dim), 0 0 20px var(--color-phosphor-glow);
+}
+
+/* ── Kernel badge ── */
+.kernel-badge {
+  @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--color-bone);
+  transition: all 0.2s ease;
+}
+.kernel-badge:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.2);
+}
+
+/* ── Progress bar ── */
+.sys-bar {
+  @apply h-2 rounded-full overflow-hidden;
+  background: rgba(255,255,255,0.04);
+}
+.sys-bar-fill {
+  @apply h-full rounded-full;
+  background: linear-gradient(90deg, var(--color-phosphor), var(--color-terminal));
+  box-shadow: 0 0 8px var(--color-phosphor-dim);
+  transition: width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ── Navigation ── */
+.hamburger-icon { display: none; }
+.hamburger .bars-icon { display: block; }
+.hamburger.active .bars-icon { display: none; }
+.hamburger.active .xmark-icon { display: block; }
+.hamburger { cursor: pointer; }
+.nav-links { display: none; }
+
+@media screen and (min-width: 768px) {
+  .nav-links { display: flex; }
+  .hamburger { display: none; }
+}
+
+.expanded {
+  @apply transition-all duration-700 w-full flex! flex-col! left-0 top-full mt-4 absolute shadow-xl;
+  background: rgba(17,17,24,0.97);
+  backdrop-filter: blur(16px);
+  border-radius: 0 0 12px 12px;
+  color: #E2DFD8;
+}
+
+/* ── Scroll reveal ── */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Tilt card ── */
+.tilt-card {
+  transition: transform 0.2s ease;
+  transform-style: preserve-3d;
+}
+
+/* ── Section divider ── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(92,224,214,0.15), transparent);
+  margin: 0 auto;
+  max-width: 50%;
+}
+
+/* ── Grid background ── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(92,224,214,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(92,224,214,0.025) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+/* ── Stagger helpers ── */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
+.stagger-7 { animation-delay: 0.7s; }
+.stagger-8 { animation-delay: 0.8s; }
+
+/* ── Difficulty badges ── */
+.difficulty-high {
+  @apply text-alert;
+  border-color: rgba(240,100,73,0.25);
+  background: rgba(240,100,73,0.06);
+}
+.difficulty-mid, .difficulty-medium {
+  @apply text-phosphor;
+  border-color: rgba(92,224,214,0.2);
+  background: rgba(92,224,214,0.04);
+}
+.difficulty-low {
+  @apply text-terminal;
+  border-color: rgba(114,245,176,0.2);
+  background: rgba(114,245,176,0.04);
+}
+
+/* ── Interactive section hover ── */
+.interactive-section { position: relative; }
+.interactive-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-phosphor), transparent);
+  transition: width 0.6s ease;
+}
+.interactive-section:hover::before { width: 40%; }
+
+/* ── Markdown ── */
+.markdown h2 { @apply text-3xl font-display font-bold text-phosphor mt-16 mb-10 uppercase tracking-wider; }
+.markdown h3 { @apply text-2xl font-bold text-bone mt-6 mb-4; }
+.markdown h4 { @apply text-xl font-bold text-bone mt-6 mb-4; }
+.markdown p { @apply tracking-normal font-body text-pretty text-xl max-md:text-lg text-ash mb-8 leading-8; }
+.markdown a { @apply text-xl max-md:text-lg font-semibold text-phosphor! underline hover:text-terminal! transition-all; }
+.markdown ol { @apply list-decimal mb-8; }
+.markdown ul { @apply list-disc mb-8; }
+.markdown ul, .markdown ol { @apply text-xl text-ash max-md:text-lg pl-4 pb-0; }
+.markdown li { @apply text-xl text-ash max-md:text-lg py-1; }
+.markdown hr { @apply border-steel-light; }
+.markdown blockquote { @apply py-4 border-l-4 border-phosphor pl-4 italic text-bone bg-steel/30 backdrop-blur-lg mb-8 rounded-r-lg; }
+.markdown blockquote p { @apply mb-0; }
+.markdown :not(pre)>code { @apply px-2 py-0.5 bg-steel rounded-md text-phosphor font-mono text-base; }
+.markdown pre { @apply w-full h-full px-8 py-12; }
+.markdown strong { @apply font-bold text-bone; }
+.code-block-efe { @apply w-full rounded-lg h-auto overflow-hidden my-8; }
+.copy-code svg { @apply size-5; }
+.copy-code {
+  @apply absolute text-ash text-xs cursor-pointer bg-steel/50 border hover:bg-transparent border-smoke p-2.5 rounded-md top-4 right-4 flex transition-all duration-300 max-md:opacity-100 md:opacity-0 group-hover:opacity-100 items-center justify-center;
+}
+
+
+/* ═══════════════════════════════════════════
+   LIGHT MODE — html.light overrides
+   ═══════════════════════════════════════════ */
+
+html.light {
+  color-scheme: light;
+}
+
+html.light ::selection {
+  background: rgba(92,224,214,0.3);
+  color: #0f172a;
+}
+
+html.light * {
+  scrollbar-color: rgba(92,224,214,0.5) #e2e8f0;
+}
+
+/* Body */
+html.light body {
+  background-color: #f1f5f9 !important;
+  color: #1e293b !important;
+}
+
+/* ── Light glass cards ── */
+html.light .glass-card {
+  background: rgba(255,255,255,0.75) !important;
+  backdrop-filter: blur(16px) saturate(120%);
+  border: 1px solid rgba(0,0,0,0.07) !important;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04) !important;
+}
+html.light .glass-card:hover {
+  border-color: rgba(92,224,214,0.4) !important;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1), 0 0 0 1px rgba(92,224,214,0.15) !important;
+  background: rgba(255,255,255,0.95) !important;
+}
+
+/* ── Header ── */
+html.light header {
+  background: rgba(241,245,249,0.92) !important;
+  border-bottom-color: rgba(0,0,0,0.08) !important;
+}
+
+/* ── Footer ── */
+html.light footer {
+  background: rgba(226,232,240,0.6) !important;
+  border-top-color: rgba(0,0,0,0.08) !important;
+}
+
+/* ── Mobile nav expanded ── */
+html.light .expanded {
+  background: rgba(241,245,249,0.98) !important;
+  color: #1e293b !important;
+}
+
+/* ── Kernel badge ── */
+html.light .kernel-badge {
+  background: rgba(0,0,0,0.05) !important;
+  border-color: rgba(0,0,0,0.1) !important;
+  color: #334155 !important;
+}
+
+/* ── Text overrides ── */
+html.light h1,
+html.light h2,
+html.light h3,
+html.light h4,
+html.light h5 {
+  color: #0f172a !important;
+}
+
+/* white text → near-black in light */
+html.light .text-white    { color: #0f172a !important; }
+html.light .text-bone     { color: #1e293b !important; }
+html.light .text-ash      { color: #64748b !important; }
+html.light .text-gray-200 { color: #334155 !important; }
+html.light .text-gray-300 { color: #475569 !important; }
+html.light .text-gray-400 { color: #64748b !important; }
+html.light .text-gray-500 { color: #94a3b8 !important; }
+
+/* Teal accent — stays the same */
+html.light .text-\[\#5CE0D6\] { color: #0e9188 !important; } /* slightly darker teal for contrast on white */
+html.light .text-\[\#72F5B0\] { color: #059669 !important; }
+html.light .text-phosphor     { color: #0e9188 !important; }
+html.light .text-terminal     { color: #059669 !important; }
+
+/* ── Background overrides ── */
+html.light .bg-abyss,
+html.light .bg-\[\#111118\]  { background-color: #f1f5f9 !important; }
+html.light .bg-\[\#0d1117\]  { background-color: #e2e8f0 !important; }
+html.light .bg-\[\#0a0a0f\]  { background-color: #f8fafc !important; }
+html.light .bg-\[\#1C1C2B\]  { background-color: #e2e8f0 !important; }
+
+html.light .bg-white\/5      { background-color: rgba(0,0,0,0.04) !important; }
+html.light .bg-white\/4      { background-color: rgba(0,0,0,0.03) !important; }
+html.light .bg-white\/10     { background-color: rgba(0,0,0,0.06) !important; }
+
+html.light .bg-gray-900\/50  { background-color: rgba(226,232,240,0.8) !important; }
+html.light .bg-gray-900\/80  { background-color: rgba(241,245,249,0.95) !important; }
+html.light .bg-gray-950\/60  { background-color: rgba(226,232,240,0.9) !important; }
+
+/* IDE panel in light */
+html.light .bg-\[\#161b22\]  { background-color: #e2e8f0 !important; }
+
+/* ── Border overrides ── */
+html.light .border-white\/5  { border-color: rgba(0,0,0,0.06) !important; }
+html.light .border-white\/8  { border-color: rgba(0,0,0,0.08) !important; }
+html.light .border-white\/10 { border-color: rgba(0,0,0,0.09) !important; }
+html.light .border-white\/15 { border-color: rgba(0,0,0,0.11) !important; }
+html.light .border-white\/20 { border-color: rgba(0,0,0,0.13) !important; }
+
+/* ── Grid background — lighter lines ── */
+html.light .grid-bg {
+  background-image:
+    linear-gradient(rgba(14,145,136,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14,145,136,0.07) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+/* ── Scanlines off in light ── */
+html.light .scanlines::after { display: none !important; }
+
+/* ── Ambient glow orbs — lighter in light mode ── */
+html.light #ambient-glow .teal-orb  { opacity: 0.04 !important; }
+html.light #ambient-glow .green-orb { opacity: 0.03 !important; }
+
+/* ── Teal accent backgrounds — adjust saturation for light ── */
+html.light .bg-\[\#5CE0D6\]\/10 { background-color: rgba(14,145,136,0.08) !important; }
+html.light .bg-\[\#5CE0D6\]\/15 { background-color: rgba(14,145,136,0.12) !important; }
+html.light .border-\[\#5CE0D6\]\/20 { border-color: rgba(14,145,136,0.2) !important; }
+html.light .border-\[\#5CE0D6\]\/30 { border-color: rgba(14,145,136,0.3) !important; }
+
+/* Teal gradient text in light — use darker teal for readability */
+html.light .from-\[\#5CE0D6\] { --tw-gradient-from: #0e9188 !important; }
+html.light .to-\[\#72F5B0\]   { --tw-gradient-to: #059669 !important; }
+
+/* ── mono code text in IDE panel ── */
+html.light .font-mono.text-\[\#6e7681\] { color: #64748b !important; }
+html.light .font-mono.text-\[\#9d7fff\] { color: #7c3aed !important; }
+html.light .font-mono.text-\[\#ffd700\] { color: #b45309 !important; }
+
+/* ── Section labels (mono eyebrow text) ── */
+html.light .text-\[\#5CE0D6\]\/60 { color: rgba(14,145,136,0.7) !important; }
+
+/* ── Availability badge text ── */
+html.light .text-\[\#5CE0D6\] { color: #0e9188 !important; }
+html.light .text-\[\#72F5B0\] { color: #059669 !important; }

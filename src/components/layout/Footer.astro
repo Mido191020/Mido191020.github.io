@@ -1,0 +1,57 @@
+---
+import { getCollection } from "astro:content";
+import profile from "../../data/profile.json";
+import { withBase } from "../../utils/paths";
+
+const [staticData] = await getCollection("staticData");
+const { github, linkedin } = staticData.data;
+---
+
+<footer
+  class="relative w-full px-6 py-12 mt-12 border-t border-white/5 bg-gray-900/50"
+  role="contentinfo"
+  aria-label="Site footer"
+>
+  <div class="mx-auto flex max-w-7xl flex-col md:flex-row items-center justify-between gap-6">
+    <!-- Logo -->
+    <a href={withBase("/")} class="flex items-center gap-2 group" aria-label="Return to homepage">
+      <span class="font-display text-xl font-bold text-white tracking-tight group-hover:text-[#5CE0D6] transition-colors">
+        AT.
+      </span>
+    </a>
+
+    <!-- Attribution -->
+    <div class="text-center md:text-left text-sm text-gray-500">
+      Built by <span class="text-gray-300 font-medium">{profile.name}</span>
+    </div>
+
+    <!-- Links -->
+    <div class="flex items-center gap-6 text-sm" role="group" aria-label="Social media links">
+      <a
+        href={`mailto:${profile.email}`}
+        class="text-gray-400 hover:text-[#5CE0D6] transition-colors font-medium"
+        aria-label={`Email ${profile.email}`}
+      >
+        Email
+      </a>
+      <a
+        href={github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-gray-400 hover:text-[#5CE0D6] transition-colors font-medium"
+        aria-label="GitHub"
+      >
+        GitHub
+      </a>
+      <a
+        href={linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-gray-400 hover:text-[#5CE0D6] transition-colors font-medium"
+        aria-label="LinkedIn"
+      >
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</footer>

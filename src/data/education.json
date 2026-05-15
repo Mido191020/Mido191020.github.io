@@ -1,0 +1,29 @@
+{
+  "degrees": [
+    {
+      "institution": "Ahram Canadian University (ACU)",
+      "degree": "Bachelor of Science in Computer Science",
+      "location": "Cairo, Egypt",
+      "period": "2021 - 2025",
+      "summary": "Focus on Systems Programming and Backend Architecture."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Problem-Solving Instructor Award",
+      "year": "2023",
+      "description": "Recognized for exceptional ability to translate complex algorithmic logic and mentor students."
+    },
+    {
+      "title": "Student Union Contribution Award",
+      "year": "2023",
+      "description": "Demonstrated leadership and initiative in the student community."
+    }
+  ],
+  "extracurriculars": [
+    {
+      "title": "ECPC Community Founder",
+      "description": "Founded a technical programming community mentoring peers in advanced Data Structures."
+    }
+  ]
+}

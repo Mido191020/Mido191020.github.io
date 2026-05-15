@@ -1,0 +1,102 @@
+---
+import skills from "../../data/skills.json";
+
+const categories = [
+  {
+    key: "systems",
+    label: "Systems",
+    icon: "SYS",
+    items: skills.systems,
+  },
+  {
+    key: "backend",
+    label: "Backend",
+    icon: "API",
+    items: skills.backend,
+  },
+  {
+    key: "networking",
+    label: "Networking",
+    icon: "NET",
+    items: skills.networking,
+  },
+  {
+    key: "databases",
+    label: "Databases",
+    icon: "DB",
+    items: skills.databases,
+  },
+  {
+    key: "tools",
+    label: "Tools",
+    icon: "OPS",
+    items: skills.tools,
+  },
+];
+---
+
+<section id="skills" class="scroll-m-16 px-6 max-sm:px-4 py-24" aria-label="Skills section">
+  <div class="mx-auto max-w-7xl">
+    <!-- Section Header -->
+    <div class="flex flex-col items-center gap-4 mb-16 text-center animate-fade-up">
+      <h2 class="font-display text-3xl md:text-5xl font-bold text-white tracking-tight">
+        Technical <span class="bg-gradient-to-r from-[#5CE0D6] to-[#72F5B0] bg-clip-text text-transparent">Skills</span>
+      </h2>
+      <div class="w-16 h-1 bg-gradient-to-r from-[#5CE0D6]/50 to-[#72F5B0]/30 rounded-full mx-auto"></div>
+    </div>
+
+    <!-- Skills Grid -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {categories.map((cat, catIdx) => (
+        <div class="glass-card p-6 md:p-8 animate-fade-up" style={`animation-delay: ${0.1 * catIdx}s;`}>
+          <!-- Category Header -->
+          <div class="flex items-center gap-3 mb-6 pb-4 border-b border-white/5">
+            <span class="font-mono text-xs text-[#5CE0D6] border border-[#5CE0D6]/20 rounded px-2 py-1">{cat.icon}</span>
+            <span class="text-lg font-bold text-white tracking-wide">
+              {cat.label}
+            </span>
+          </div>
+
+          <!-- Skill Items -->
+          <div class="flex flex-wrap gap-2.5">
+            {cat.items.map((skill) => (
+              <div 
+                class="group/skill relative px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/5 hover:border-[#5CE0D6]/30 rounded-full transition-all duration-300 cursor-default overflow-hidden"
+              >
+                <!-- Hover Glow Effect -->
+                <div class="absolute inset-0 bg-gradient-to-r from-[#5CE0D6]/0 via-[#5CE0D6]/8 to-[#5CE0D6]/0 translate-x-[-100%] group-hover/skill:translate-x-[100%] transition-transform duration-700"></div>
+                
+                <div class="relative z-10 flex items-center gap-2">
+                  <span class="text-sm font-medium text-gray-200 group-hover/skill:text-white transition-colors">
+                    {skill.name}
+                  </span>
+                  <!-- Small dot indicating proficiency visually -->
+                  <span 
+                    class="w-1.5 h-1.5 rounded-full shadow-[0_0_8px_currentColor]"
+                    class:list={[
+                      skill.level === 'Advanced' ? 'text-[#5CE0D6] bg-[#5CE0D6]' :
+                      skill.level === 'Intermediate' ? 'text-[#5CE0D6]/70 bg-[#5CE0D6]/70' : 'text-gray-500 bg-gray-500'
+                    ]}
+                  ></span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Legend -->
+    <div class="flex items-center justify-center gap-8 mt-10 text-xs text-gray-500">
+      <span class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-[#5CE0D6]"></span>Advanced
+      </span>
+      <span class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-[#5CE0D6]/70"></span>Intermediate
+      </span>
+      <span class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-gray-500"></span>Familiar
+      </span>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,113 @@
+---
+import { getCollection } from "astro:content";
+import { withBase } from "../../utils/paths";
+
+const [staticData] = await getCollection("staticData");
+const { github, linkedin } = staticData.data;
+
+const { items = [] }: { items: (keyof typeof menu)[] } = Astro.props as {
+  items: (keyof typeof menu)[];
+};
+
+const menu = {
+  home: { name: "HOME", path: withBase("/#home"), section: "home" },
+  about: { name: "ABOUT", path: withBase("/#about"), section: "about" },
+  projects: { name: "PROJECTS", path: withBase("/#projects"), section: "projects" },
+  contact: { name: "CONTACT", path: withBase("/#contact"), section: "contact" },
+};
+---
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const basePath = import.meta.env.BASE_URL;
+    const normalizedBasePath = basePath.endsWith("/") ? basePath.slice(0, -1) : basePath;
+    const isHome = window.location.pathname === basePath || window.location.pathname === normalizedBasePath;
+
+    const linkClasses = {
+      active: ["text-phosphor"],
+      inactive: ["text-ash"],
+    };
+
+    function toggleLinkClasses(link: Element, isActive: boolean) {
+      if (isActive) {
+        link.classList.add(...linkClasses.active);
+        link.classList.remove(...linkClasses.inactive);
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.classList.remove(...linkClasses.active);
+        link.classList.add(...linkClasses.inactive);
+        link.removeAttribute("aria-current");
+      }
+    }
+
+    function setupScrollSpy() {
+      if (!isHome) return;
+
+      const sections = document.querySelectorAll("section[id]");
+      const observerOptions = {
+        root: null,
+        rootMargin: "-40% 0px",
+        threshold: 0,
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const sectionId = entry.target.getAttribute("id");
+            if (sectionId) {
+              document.querySelectorAll("nav a[data-path]").forEach((link) => {
+                const section = link.getAttribute("data-section");
+                toggleLinkClasses(link, section === sectionId);
+              });
+            }
+          }
+        });
+      }, observerOptions);
+
+      sections.forEach((section) => observer.observe(section));
+    }
+
+    setupScrollSpy();
+
+    // Smooth scroll for all anchor links
+    document.querySelectorAll('nav a[href*="#"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const hash = (link as HTMLAnchorElement).hash;
+        if (hash && isHome) {
+          e.preventDefault();
+          const target = document.querySelector(hash);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+  });
+</script>
+
+<nav class="nav-links flex w-full justify-center gap-6 max-md:gap-3 max-md:py-6" role="navigation" aria-label="Main Navigation">
+  {
+    items.map((key: string) => {
+      const item = menu[key as keyof typeof menu];
+      if (!item) return null;
+
+      return (
+        <a
+          href={item.path}
+          class="font-mono text-[11px] tracking-[0.2em] text-ash px-3 py-2 transition-all hover:text-phosphor border-b border-transparent hover:border-phosphor/30 relative group"
+          data-path={item.path}
+          data-section={item.section}
+          aria-label={item.name}
+        >
+          {item.name}
+          <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[1px] bg-phosphor transition-all duration-300 group-hover:w-full"></span>
+        </a>
+      );
+    })
+  }
+
+  <div class="flex items-center justify-center gap-5 md:hidden" role="group" aria-label="Social Media Links">
+    <a href={github} target="_blank" rel="noopener noreferrer" class="text-ash hover:text-phosphor transition-colors text-sm" aria-label="GitHub">GH</a>
+    <a href={linkedin} target="_blank" rel="noopener noreferrer" class="text-ash hover:text-phosphor transition-colors text-sm" aria-label="LinkedIn">LI</a>
+  </div>
+</nav>

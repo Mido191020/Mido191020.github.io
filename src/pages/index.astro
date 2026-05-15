@@ -1,0 +1,26 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SystemDashboardHero from "../components/portfolio/SystemDashboardHero.astro";
+import ListProjects from "../components/portfolio/ListProjects.astro";
+import SkillsSection from "../components/portfolio/SkillsSection.astro";
+import TimelineSection from "../components/portfolio/TimelineSection.astro";
+import AboutSection from "../components/portfolio/AboutSection.astro";
+import Contact from "../components/portfolio/Contact.astro";
+import { getCollection } from "astro:content";
+
+const [staticData] = await getCollection("staticData");
+const { pageTitle, pageDescription, OGImage } = staticData.data;
+---
+
+<Layout
+  pageTitle={pageTitle}
+  description={pageDescription}
+  ogimage={{ alt: OGImage.alt, url: OGImage.url }}
+>
+  <SystemDashboardHero />
+  <AboutSection />
+  <ListProjects />
+  <SkillsSection />
+  <TimelineSection />
+  <Contact />
+</Layout>

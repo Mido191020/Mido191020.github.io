@@ -1,0 +1,28 @@
+---
+import Layout from "./Layout.astro";
+import Heading from "../components/ui/Heading.astro";
+import Contact from "../components/portfolio/Contact.astro";
+const { frontmatter } = Astro.props;
+---
+
+<Layout
+  pageTitle={frontmatter.title}
+  description={frontmatter.tagline || frontmatter.description}
+>
+  <section
+    class="relative mx-auto px-8 max-sm:px-4 flex flex-row justify-center gap-6"
+  >
+    <article
+      class="flex flex-col gap-8 max-w-3xl max-md:w-full pb-10 pt-8 mt-8 px-14 max-md:px-10 max-sm:px-4 dark:bg-transparent bg-white dark:border-0 border border-neutral-100 rounded-2xl"
+    >
+      <header class="flex flex-col gap-4" id="start">
+        <Heading text={frontmatter.title} />
+      </header>
+
+      <div class="markdown" id="content">
+        <slot />
+      </div>
+    </article>
+  </section>
+  <Contact />
+</Layout>

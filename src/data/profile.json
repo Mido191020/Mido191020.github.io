@@ -1,0 +1,13 @@
+{
+  "name": "Ahmed Tarek",
+  "email": "midotark@icloud.com",
+  "mobile": "+201095732445",
+  "location": "Cairo, Egypt",
+  "linkedin": "https://linkedin.com/in/ahmed-tarek-xmax",
+  "github": "https://github.com/Mido191020",
+  "github_url": "https://github.com/Mido191020",
+  "cv_url": "/AHMEDTAREK_CV.pdf",
+  "tagline": "I stepped away from noise and rebuilt CS fundamentals from scratch: malloc, schedulers, page tables, TLBs, caches, DNS packets, and backend services.",
+  "role": "Systems & Backend Engineer",
+  "summary": "2025 Computer Science graduate from Ahram Canadian University focused on systems programming, backend engineering, and mechanical sympathy. Built OS simulators, a custom heap allocator, a DNS proxy/cache, an O(1) LRU cache, and backend services from scratch. Merged open-source PRs into Microsoft vcpkg and Feynman."
+}

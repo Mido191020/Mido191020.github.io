@@ -1,0 +1,55 @@
+---
+import profile from "../../data/profile.json";
+---
+
+<section id="contact" class="scroll-m-16 px-6 max-sm:px-4 py-24 reveal-on-scroll" aria-label="Contact section">
+  <div class="mx-auto max-w-5xl">
+    <div class="glass-card p-12 max-sm:p-8 text-center relative overflow-hidden">
+      <!-- Background accent -->
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[300px] h-[1px] bg-gradient-to-r from-transparent via-phosphor/50 to-transparent"></div>
+
+      <div class="flex items-center justify-center gap-3 mb-6">
+        <span class="font-mono text-xs text-ash tracking-[0.2em] uppercase">[ 04 ]</span>
+        <span class="font-mono text-xs text-terminal tracking-wider">OPEN_CHANNEL</span>
+      </div>
+
+      <h2 class="font-display text-3xl md:text-5xl font-bold text-bone uppercase tracking-wider mb-6">
+        LET'S <span class="text-phosphor text-glow">BUILD</span>
+      </h2>
+
+      <p class="text-ash text-lg max-w-xl mx-auto mb-10 leading-relaxed">
+        Looking for a systems-minded engineer who builds from first principles?
+        Let's engineer something great together.
+      </p>
+
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a
+          href={`mailto:${profile.email}`}
+          class="inline-flex items-center gap-2 px-8 py-4 bg-phosphor text-abyss font-mono text-sm font-bold tracking-wider uppercase transition-all hover:bg-terminal hover:shadow-[0_0_40px_rgba(0,240,255,0.3)]"
+        >
+          <span>INITIATE CONTACT</span>
+          <span class="text-lg">→</span>
+        </a>
+        <a
+          href={profile.github_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-8 py-4 border border-steel-light text-ash font-mono text-sm tracking-wider uppercase transition-all hover:border-phosphor/40 hover:text-phosphor"
+        >
+          VIEW GITHUB
+        </a>
+        <a
+          href={profile.linkedin_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-8 py-4 border border-steel-light text-ash font-mono text-sm tracking-wider uppercase transition-all hover:border-phosphor/40 hover:text-phosphor"
+        >
+          LINKEDIN
+        </a>
+      </div>
+
+      <!-- Bottom accent -->
+      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[200px] h-[1px] bg-gradient-to-r from-transparent via-terminal/30 to-transparent"></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,193 @@
+---
+import "../styles/global.css";
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
+import { withBase } from "../utils/paths";
+
+const {
+  pageTitle = "Ahmed Tarek — Systems & Backend Engineer",
+  description = "Portfolio of Ahmed Tarek, a Systems & Backend Engineer building from custom memory allocators to production microservices. Cairo, Egypt.",
+  ogimage = {
+    url: "/images/imagedefault.webp",
+    alt: "Ahmed Tarek Portfolio",
+  },
+} = Astro.props;
+
+const siteUrl = new URL(Astro.url).origin;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const socialImageUrl = new URL(withBase(ogimage.url), Astro.site).toString();
+const SEO = {
+  sitename: "Ahmed Tarek — Systems & Backend Engineer",
+  url: siteUrl,
+  locale: "en_US",
+  author: "Ahmed Tarek",
+  twitter: "@midotark",
+};
+---
+
+<html lang="en" class="dark font-body scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{pageTitle}</title>
+
+    <!-- ⚡ Anti-flash theme script — must run before paint, before CSS -->
+    <script is:inline>
+      (function () {
+        var saved = localStorage.getItem('theme');
+        var html = document.documentElement;
+        if (saved === 'light') {
+          html.classList.remove('dark');
+          html.classList.add('light');
+        } else {
+          html.classList.add('dark');
+          html.classList.remove('light');
+        }
+      })();
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href={withBase("/favicon-32x32.png")} sizes="32x32" />
+    <link rel="icon" href={withBase("/favicon-16x16.png")} sizes="16x16" />
+    <link rel="apple-touch-icon" href={withBase("/apple-touch-icon.png")} />
+    <link rel="icon" href={withBase("/android-chrome-192x192.png")} sizes="192x192" />
+    <link rel="icon" href={withBase("/android-chrome-512x512.png")} sizes="512x512" />
+    <link rel="manifest" href={withBase("/site.webmanifest")} />
+
+    <meta name="description" content={description} />
+    <meta name="author" content={SEO.author} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={socialImageUrl} />
+    <meta property="og:image:alt" content={ogimage.alt} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SEO.sitename} />
+    <meta property="og:locale" content={SEO.locale} />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageUrl} />
+    <meta name="twitter:image:alt" content={ogimage.alt} />
+    <meta name="twitter:site" content={SEO.twitter} />
+
+    <meta name="theme-color" content="#0B0B0F" />
+    <link rel="sitemap" href={withBase("/sitemap-index.xml")} />
+
+    <!-- Schema.org -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Ahmed Tarek",
+      "jobTitle": "Systems & Backend Engineer",
+      "url": canonicalUrl,
+      "sameAs": [
+        "https://github.com/Mido191020",
+        "https://linkedin.com/in/ahmed-tarek-xmax",
+      ],
+      "email": "midotark@icloud.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Cairo",
+        "addressCountry": "Egypt",
+      },
+    })} />
+  </head>
+
+  <body class="min-h-screen overflow-x-hidden scanlines grid-bg relative flex flex-col transition-colors duration-300">
+    <!-- Ambient glow orbs -->
+    <div id="ambient-glow" class="fixed top-0 left-0 w-full h-full pointer-events-none -z-1">
+      <div class="teal-orb absolute top-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full bg-phosphor/3 blur-[160px]"></div>
+      <div class="green-orb absolute bottom-[-20%] left-[-10%] w-[400px] h-[400px] rounded-full bg-terminal/2 blur-[140px]"></div>
+    </div>
+
+    <!-- Cursor spotlight glow -->
+    <div
+      id="cursor-glow"
+      class="pointer-events-none fixed inset-0 z-[9999]"
+      style="background: radial-gradient(700px circle at -9999px -9999px, rgba(92,224,214,0.10), transparent 70%)"
+      aria-hidden="true"
+    ></div>
+
+    <Header />
+
+    <main class="flex-1 min-h-[85vh]">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script>
+      import "../scripts/menu.js";
+      import "../scripts/interactions.js";
+
+      /* ── Theme toggle ── */
+      function applyTheme(theme: string) {
+        const html = document.documentElement;
+        if (theme === 'light') {
+          html.classList.add('light');
+          html.classList.remove('dark');
+        } else {
+          html.classList.add('dark');
+          html.classList.remove('light');
+        }
+        localStorage.setItem('theme', theme);
+
+        // Update all toggle button icons
+        document.querySelectorAll('[data-theme-icon]').forEach((el) => {
+          (el as HTMLElement).innerHTML = theme === 'dark' ? moonIcon() : sunIcon();
+        });
+      }
+
+      function moonIcon() {
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+      }
+      function sunIcon() {
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`;
+      }
+
+      // Wire up all toggle buttons
+      document.addEventListener('click', (e) => {
+        const btn = (e.target as Element).closest('[data-theme-toggle]');
+        if (!btn) return;
+        const current = localStorage.getItem('theme') || 'dark';
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      // Initialise icon state on load
+      const savedTheme = localStorage.getItem('theme') || 'dark';
+      document.querySelectorAll('[data-theme-icon]').forEach((el) => {
+        (el as HTMLElement).innerHTML = savedTheme === 'dark' ? moonIcon() : sunIcon();
+      });
+
+      /* ── Cursor spotlight — theme-aware, boosted opacity ── */
+      const glow = document.getElementById('cursor-glow');
+      if (glow && window.matchMedia('(pointer: fine)').matches) {
+        function glowColor() {
+          const isLight = document.documentElement.classList.contains('light');
+          // Dark: 0.10 opacity — actually visible now
+          // Light: 0.18 opacity — visible on white bg
+          return isLight
+            ? 'rgba(14,145,136,0.13)'
+            : 'rgba(92,224,214,0.10)';
+        }
+
+        document.addEventListener('mousemove', (e) => {
+          glow.style.background =
+            `radial-gradient(700px circle at ${e.clientX}px ${e.clientY}px, ${glowColor()}, transparent 70%)`;
+        });
+
+        document.addEventListener('mouseleave', () => {
+          glow.style.background =
+            `radial-gradient(700px circle at -9999px -9999px, ${glowColor()}, transparent 70%)`;
+        });
+      }
+    </script>
+  </body>
+</html>

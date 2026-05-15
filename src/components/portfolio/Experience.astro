@@ -1,0 +1,74 @@
+---
+import ExperienceItem from "./ExperienceItem.astro";
+import Heading from "../ui/Heading.astro";
+import { Icon } from "astro-icon/components";
+
+const EXPERIENCE = [
+  {
+    date: "2025",
+    title: "Backend Engineer — QuranAi (Graduation Project)",
+    company: "Ahram Canadian University",
+    description:
+      "Designed a Hub-and-Spoke backend utilizing Node.js for async API delivery and Python Flask for CPU-intensive audio embeddings. Engineered a custom audio streaming pipeline reducing latency by 40%. Integrated Pinecone Vector DB with HNSW indexing for sub-second similarity searches.",
+  },
+  {
+    date: "2024",
+    title: "Systems Engineering Specialist",
+    company: "Academic & Self-directed",
+    description:
+      "Built low-level systems from scratch in C/C++: Virtual Memory Paging Simulators with TLB caching, CPU Scheduling Simulators modeling hardware interrupts, and Custom Heap Allocators implementing merge-based coalescing and O(log N) deallocation.",
+  },
+  {
+    date: "2023",
+    title: "Software Engineer Intern",
+    company: "Raya Holding for Financial Investments",
+    description:
+      "Architected a server-client chat application using C# Windows Forms and WebSockets. Implemented synchronized MS SQL Server logging with parameterized queries. Resolved network race conditions in an Agile environment to achieve 100% core architecture stability.",
+  },
+  {
+    date: "2023",
+    title: "Founder & Problem-Solving Instructor",
+    company: "ECPC Programming Community",
+    description:
+      "Founded a technical programming community to mentor peers in advanced Data Structures. Awarded the Problem-Solving Instructor Award for translating complex algorithmic logic and demonstrating community leadership.",
+  },
+  {
+    date: "2021",
+    title: "BSc Computer Science",
+    company: "Ahram Canadian University (ACU)",
+    description:
+      "Graduated with a focus on Systems Programming and Backend Architecture. Developed a deep foundation in C++, Operating Systems internal mechanics, and high-performance software engineering.",
+  },
+];
+---
+
+<section class="py-8 px-8 max-md:py-4 mb-4 scroll-m-16" id="experience">
+  <div class="flex flex-col pt-8 max-w-4xl mx-auto">
+    <div class="flex gap-4 items-center justify-center">
+      <Icon class="text-3xl dark:text-white text-blacktext" name="briefcase" />
+      <Heading text="Experience &" textGradient="Timeline" level={2} />
+    </div>
+
+    <div class="relative max-md:mt-0 mt-8" aria-label="Professional experience and education timeline">
+      <ol class="relative mt-10">
+        {
+          EXPERIENCE.map((experience, index) => (
+            <li>
+              <article
+                role="article"
+                aria-labelledby={`experience-title-${index}`}
+              >
+                <div
+                  class="flex flex-col gap-2 text-zinc-00 dark:text-zinc-300 md:col-span-3"
+                  aria-labelledby={`experience-title-${index}`}
+                >
+                  <ExperienceItem {...experience} />
+                </div>
+              </article>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>

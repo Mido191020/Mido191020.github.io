@@ -1,0 +1,130 @@
+---
+import projects from "../../data/projects.json";
+
+const featuredProjects = projects.filter(p => p.featured);
+---
+
+<section id="projects" class="scroll-m-16 px-6 max-sm:px-4 py-24 reveal-on-scroll" aria-label="Featured projects">
+  <div class="mx-auto max-w-7xl">
+    <!-- Section Header -->
+    <div class="flex flex-col items-center gap-4 mb-16 text-center animate-fade-up">
+      <h2 class="font-display text-3xl md:text-5xl font-bold text-white tracking-tight">
+        Featured <span class="bg-gradient-to-r from-[#5CE0D6] to-[#72F5B0] bg-clip-text text-transparent">Projects</span>
+      </h2>
+      <p class="text-gray-400 max-w-2xl text-lg">
+        Case studies from the lock-in phase: operating systems, memory, networking, caches, and open-source fixes built from first principles.
+      </p>
+    </div>
+
+    <!-- Project Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {featuredProjects.map((project, idx) => {
+        const isQuarin = project.id === "quranai-backend";
+        
+        return (
+        <a
+          href={`/portfolio/projects/${project.id}`}
+          class={`glass-card group block overflow-hidden transition-all duration-500 hover:-translate-y-2 animate-fade-up ${isQuarin ? 'md:col-span-2 lg:col-span-3 border-[#5CE0D6]/40 bg-[#5CE0D6]/5 shadow-[0_0_60px_rgba(92,224,214,0.07)]' : ''}`}
+          style={`animation-delay: ${0.15 * idx}s; opacity: 0;`}
+        >
+          <div class={`p-6 md:p-8 ${isQuarin ? 'md:grid md:grid-cols-2 md:gap-12 items-center' : 'flex flex-col h-full'}`}>
+            <!-- Text Side -->
+            <div class={`space-y-4 ${!isQuarin ? 'flex-1 flex flex-col' : ''}`}>
+              <!-- Title & Category -->
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <h3 class={`font-display font-bold text-white group-hover:text-[#5CE0D6] transition-colors leading-tight ${isQuarin ? 'text-2xl md:text-4xl' : 'text-xl md:text-2xl'}`}>
+                    {project.title}
+                  </h3>
+                  <p class="text-sm font-medium text-[#5CE0D6] mt-2 tracking-wide uppercase">{project.category}</p>
+                </div>
+                {isQuarin && (
+                  <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase bg-[#5CE0D6]/10 text-[#5CE0D6] border border-[#5CE0D6]/30 shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#5CE0D6] animate-pulse"></span>
+                    Featured · GP Project
+                  </span>
+                )}
+              </div>
+
+              <!-- Description -->
+              <div class="space-y-3 pt-2 flex-1">
+                <p class={`text-gray-400 leading-relaxed ${isQuarin ? 'text-lg' : 'text-base'}`}>
+                  {project.problem || project.solution}
+                </p>
+                {isQuarin && (
+                  <p class="text-[#5CE0D6]/75 leading-relaxed font-medium mt-4 border-l-2 border-[#5CE0D6]/50 pl-4">
+                    {project.impact}
+                  </p>
+                )}
+              </div>
+
+              <!-- Tech Stack -->
+              <div class="flex flex-wrap gap-2 pt-4 mt-auto">
+                {project.tech_stack.slice(0, isQuarin ? 8 : 4).map((tech) => (
+                  <span class="px-3 py-1 text-xs font-medium text-gray-300 bg-white/5 border border-white/10 rounded-full group-hover:border-[#5CE0D6]/30 transition-colors">
+                    {tech}
+                  </span>
+                ))}
+                {!isQuarin && project.tech_stack.length > 4 && (
+                  <span class="px-3 py-1 text-xs font-medium text-gray-500 bg-transparent border border-transparent">
+                    +{project.tech_stack.length - 4}
+                  </span>
+                )}
+              </div>
+
+              <!-- View Project Link -->
+              <div class="flex items-center gap-2 pt-6 font-bold text-sm text-[#5CE0D6] group-hover:gap-3 transition-all">
+                <span>View Case Study</span>
+                <span class="text-lg">→</span>
+              </div>
+            </div>
+
+            <!-- Visual IDE Panel (QuranAI only) -->
+            {isQuarin && (
+               <div class="mt-8 md:mt-0 relative rounded-2xl overflow-hidden bg-gray-900/80 aspect-video flex items-center justify-center border border-white/10 group-hover:border-[#5CE0D6]/50 transition-colors shadow-2xl">
+                  <div class="absolute inset-0 bg-gradient-to-br from-[#5CE0D6]/10 to-purple-600/5 mix-blend-overlay"></div>
+                  
+                  <!-- Glowing orb -->
+                  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-[#5CE0D6]/20 blur-[60px] rounded-full group-hover:bg-[#5CE0D6]/40 transition-all duration-700"></div>
+                  
+                  <!-- IDE Block -->
+                  <div class="relative w-full h-full p-6 flex flex-col items-center justify-center transform group-hover:scale-[1.02] transition-transform duration-700">
+                    <div class="w-[90%] h-[85%] bg-[#0d1117] rounded-lg border border-white/10 shadow-2xl overflow-hidden flex flex-col backdrop-blur-xl">
+                      <div class="h-8 bg-[#161b22] border-b border-white/5 flex items-center px-4 gap-2">
+                        <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+                        <span class="ml-4 text-xs font-mono text-gray-500">quranai-backend.ts</span>
+                      </div>
+                      <div class="p-5 font-mono text-sm leading-relaxed flex-1 opacity-90">
+                        <span class="text-[#9d7fff]">import</span> <span class="text-white">{"{ VectorDB }"}</span> <span class="text-[#9d7fff]">from</span> <span class="text-[#72F5B0]">'@pinecone-database/pinecone'</span>;<br/><br/>
+                        <span class="text-[#6e7681]">{"// Hub-and-Spoke Microservices Architecture"}</span><br/>
+                        <span class="text-[#5CE0D6]">const</span> <span class="text-white">hub</span> = <span class="text-[#ffd700]">express</span><span class="text-white">(); </span><span class="text-[#6e7681]">{"// Node.js async gateway"}</span><br/>
+                        <span class="text-[#5CE0D6]">const</span> <span class="text-white">spoke</span> = <span class="text-[#ffd700]">Flask</span><span class="text-white">(); </span><span class="text-[#6e7681]">{"// Python audio workers"}</span><br/><br/>
+                        <span class="text-[#6e7681]">{"// O(log N) HNSW vector similarity search"}</span><br/>
+                        <span class="text-[#5CE0D6]">await</span> <span class="text-white">vectorDB.</span><span class="text-[#ffd700]">query</span><span class="text-white">{"({ topK: 5, includeValues: true })"}</span>;<br/><br/>
+                        <span class="text-[#72F5B0]">{"// ✓ 40% latency reduction via edge normalization"}</span><br/>
+                        <span class="text-[#72F5B0]">{"// ✓ O(N) linear scan → O(log N) via HNSW"}</span>
+                      </div>
+                    </div>
+                  </div>
+               </div>
+            )}
+          </div>
+        </a>
+      )})}
+    </div>
+
+    <!-- View All -->
+    <div class="text-center mt-12 animate-fade-up" style="animation-delay: 0.6s; opacity: 0;">
+      <a
+        href="https://github.com/Mido191020"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center px-8 py-3 bg-white/5 border border-white/10 text-white font-medium rounded-xl transition-all hover:bg-white/10 hover:border-[#5CE0D6]/20"
+      >
+        View GitHub Portfolio
+      </a>
+    </div>
+  </div>
+</section>

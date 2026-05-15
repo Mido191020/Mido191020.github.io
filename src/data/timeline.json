@@ -1,0 +1,32 @@
+[
+  {
+    "year": "2021",
+    "title": "Started Computer Science at ACU",
+    "description": "Began the CS path that later turned into a systems and backend focus."
+  },
+  {
+    "year": "2023",
+    "title": "Raya Software Engineer Internship",
+    "description": "Built a C# WinForms P2P UDP chat prototype with SQL Server message persistence in a 6-person Agile team."
+  },
+  {
+    "year": "2025",
+    "title": "Graduated and entered the lock-in period",
+    "description": "Focused on Teach Yourself Computer Science and OSTEP, turning OS concepts into running C/C++ implementations."
+  },
+  {
+    "year": "2025",
+    "title": "Built systems projects from scratch",
+    "description": "Implemented malloc, CPU scheduler, swapping simulator, paging/TLB simulator, LRU cache, CPU simulator, and DNS resolver."
+  },
+  {
+    "year": "2026",
+    "title": "Merged open-source contributions",
+    "description": "Merged PRs into Microsoft vcpkg and Feynman, covering package metadata, BiDi rendering, and learning-method documentation."
+  },
+  {
+    "year": "Now",
+    "title": "Targeting systems and backend roles",
+    "description": "Positioning for Apple/FAANG-level software engineering roles where low-level reasoning and backend reliability matter."
+  }
+]

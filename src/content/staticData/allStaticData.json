@@ -1,0 +1,40 @@
+{
+  "profileImage": "/profile.jpg",
+  "profileAlt": "Photo of Ahmed Tarek, Systems and Backend Engineer",
+  "profileLink": "https://github.com/Mido191020",
+  "profileTitle": "Systems and Backend Engineer",
+  "profileName": "Ahmed Tarek",
+  "github": "https://github.com/Mido191020",
+  "githubText": "Explore systems projects and open-source PRs",
+  "portfolioImage": "/images/portfolio.webp",
+  "email": "midotark@icloud.com",
+  "linkedin": "https://linkedin.com/in/ahmed-tarek-xmax",
+  "instagram": "https://github.com/Mido191020",
+  "youtube": "https://github.com/Mido191020",
+  "alias": "Ahmed Tarek",
+  "contactSectionTitle": "Let's build reliable systems from the ground up.",
+  "contactSectionSubtitle": "C/C++, OS internals, network protocols, backend services, and open-source contribution.",
+  "contactSectionButtonText": "Get in Touch",
+  "contactSectionButtonIcon": "paperplane",
+  "techsTitle": "Core Stack",
+  "instagramIconName": "github",
+  "youtubeIconName": "github",
+  "githubIconName": "github",
+  "linkedinIconName": "linkedin",
+  "emailIconName": "envelope",
+  "hobbies": [
+    "Systems Programming",
+    "Operating Systems",
+    "Network Protocols",
+    "Backend Architecture",
+    "Open Source",
+    "Feynman Learning"
+  ],
+  "pageTitle": "Ahmed Tarek - Systems and Backend Engineer",
+  "pageDescription": "Portfolio of Ahmed Tarek, a 2025 CS graduate focused on C/C++, OS internals, DNS, backend engineering, and open-source contributions.",
+  "pageKeywords": "Systems Engineer, Backend Engineer, C, C++, DNS, Operating Systems, Apple, FAANG, Cairo",
+  "OGImage": {
+    "url": "/images/og-image.webp",
+    "alt": "Ahmed Tarek systems and backend portfolio"
+  }
+}

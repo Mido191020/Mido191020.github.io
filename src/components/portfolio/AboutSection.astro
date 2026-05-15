@@ -1,0 +1,216 @@
+---
+import profile from "../../data/profile.json";
+import education from "../../data/education.json";
+
+const highlights = [
+  {
+    icon: "SYS",
+    label: "Systems Engineering",
+    stat: "6 projects",
+    desc: "Memory allocators, CPU schedulers, and paging simulators built from scratch in C/C++",
+  },
+  {
+    icon: "API",
+    label: "Backend Architecture",
+    stat: "Microservices",
+    desc: "REST APIs, PostgreSQL, MongoDB, and vector databases with Node.js & Python",
+  },
+  {
+    icon: "CPU",
+    label: "First Principles",
+    stat: "Bottom-up",
+    desc: "Understanding latency, memory layout, and OS internals before touching abstractions",
+  },
+  {
+    icon: "OSS",
+    label: "Community Builder",
+    stat: "300+ reached",
+    desc: "Mentor at ECPC, YouTube educator, and founder of Programmer Cafe on Twitter",
+  },
+];
+
+const communityItems = [
+  {
+    title: "ECPC Competitive Programming",
+    role: "Mentor",
+    icon: "CP",
+    desc: "Led problem-solving sessions and workshops, mentoring peers in advanced Data Structures.",
+  },
+  {
+    title: "YouTube Channel",
+    role: "Creator",
+    icon: "YT",
+    desc: "Created content to assist others with software engineering concepts and exam preparation.",
+  },
+  {
+    title: "Programmer Cafe (Twitter)",
+    role: "Founder",
+    icon: "PC",
+    desc: "Founded and managed a community for programmers discussing coding, technology, and careers.",
+  },
+  {
+    title: "CS Student Union",
+    role: "Active Member",
+    icon: "CS",
+    desc: "Helped organize events and supported peers throughout the academic years.",
+  },
+];
+---
+
+<section id="about" class="scroll-m-16 px-6 max-sm:px-4 py-24" aria-label="About section">
+  <div class="mx-auto max-w-7xl">
+
+    <!-- Section Header -->
+    <div class="flex flex-col items-center gap-4 mb-16 text-center animate-fade-up">
+      <span class="font-mono text-xs text-[#5CE0D6]/60 tracking-[0.3em] uppercase">Get to know me</span>
+      <h2 class="font-display text-3xl md:text-5xl font-bold text-white tracking-tight">
+        About <span class="bg-gradient-to-r from-[#5CE0D6] to-[#72F5B0] bg-clip-text text-transparent">Me</span>
+      </h2>
+      <div class="w-16 h-1 bg-gradient-to-r from-[#5CE0D6]/50 to-[#72F5B0]/30 rounded-full mx-auto"></div>
+    </div>
+
+    <!-- Bento Top Row -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6 animate-fade-up" style="animation-delay: 0.1s;">
+
+      <!-- Bio Card -->
+      <div class="glass-card md:col-span-2 p-8 md:p-10 flex flex-col gap-6 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-[#5CE0D6]/8 to-transparent pointer-events-none"></div>
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#5CE0D6]/10 text-[#5CE0D6] text-xs font-bold tracking-widest uppercase border border-[#5CE0D6]/20">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#5CE0D6] animate-pulse"></span>
+            WHO AM I
+          </span>
+        </div>
+        <div>
+          <p class="text-xl md:text-2xl font-display font-semibold text-white leading-snug mb-3">
+            CS Graduate building from the <span class="text-[#5CE0D6]">ground up.</span>
+          </p>
+          <p class="text-base text-gray-400 leading-relaxed max-w-xl">
+            I don't just use frameworks — I understand what they're hiding. From writing a custom <code class="text-[#5CE0D6]/80 font-mono text-sm bg-[#5CE0D6]/8 px-1.5 py-0.5 rounded">malloc()</code> to architecting microservices, my approach is always bottom-up.
+          </p>
+        </div>
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/5">
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-2xl font-bold text-white">4+</span>
+            <span class="text-xs text-gray-500">Projects shipped</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-2xl font-bold text-white">3</span>
+            <span class="text-xs text-gray-500">Languages (C, C++, JS)</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-2xl font-bold text-white">40%</span>
+            <span class="text-xs text-gray-500">Latency cut on GP</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education Card -->
+      <div class="glass-card p-6 md:p-8 flex flex-col justify-between relative overflow-hidden animate-fade-up bg-gradient-to-br from-[#5CE0D6]/5 to-transparent" style="animation-delay: 0.15s;">
+        <div>
+          <div class="w-11 h-11 rounded-2xl bg-[#5CE0D6]/10 border border-[#5CE0D6]/20 flex items-center justify-center text-xl mb-5">
+            CS
+          </div>
+          <p class="text-xs font-mono text-gray-500 tracking-widest uppercase mb-1">Degree</p>
+          <h3 class="text-base font-bold text-white leading-snug mb-2">{education.degrees[0].degree}</h3>
+          <p class="text-sm text-[#5CE0D6] font-semibold">{education.degrees[0].institution}</p>
+          <p class="text-xs text-gray-500 font-mono mt-1">{education.degrees[0].period}</p>
+        </div>
+        <div class="flex flex-col gap-2 mt-6 pt-5 border-t border-white/5">
+          <p class="text-xs font-mono text-gray-500 tracking-widest uppercase mb-1">Awards</p>
+          {education.awards.map((award) => (
+            <div class="flex items-start gap-2 bg-white/4 border border-white/5 rounded-lg px-3 py-2.5 hover:bg-[#5CE0D6]/5 transition-colors">
+              <span class="text-[#5CE0D6] mt-0.5 shrink-0">✦</span>
+              <div>
+                <span class="text-xs font-semibold text-gray-200 leading-snug block">{award.title}</span>
+                <span class="text-xs text-gray-500 font-mono">{award.year}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Highlight Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16 animate-fade-up" style="animation-delay: 0.2s;">
+      {highlights.map((h) => (
+        <div class="glass-card p-6 flex flex-col gap-3 hover:-translate-y-1.5 transition-transform duration-300 group relative overflow-hidden cursor-default">
+          <div class="absolute inset-0 bg-gradient-to-br from-[#5CE0D6]/0 to-[#5CE0D6]/0 group-hover:from-[#5CE0D6]/6 transition-colors duration-500 pointer-events-none"></div>
+          <div class="flex items-center justify-between">
+            <span class="text-2xl grayscale group-hover:grayscale-0 transition-all duration-500">{h.icon}</span>
+            <span class="text-xs font-mono text-[#5CE0D6]/60 bg-[#5CE0D6]/8 border border-[#5CE0D6]/15 px-2 py-0.5 rounded-full">{h.stat}</span>
+          </div>
+          <h3 class="text-sm font-bold font-display text-white group-hover:text-[#5CE0D6] transition-colors leading-tight">{h.label}</h3>
+          <p class="text-xs text-gray-500 leading-relaxed">{h.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Work Experience -->
+    <div class="mb-16 animate-fade-up" style="animation-delay: 0.25s;">
+      <div class="flex items-center gap-4 mb-6">
+        <h3 class="text-xl font-bold text-white whitespace-nowrap">Work Experience</h3>
+        <div class="flex-1 h-px bg-white/8"></div>
+      </div>
+
+      <div class="glass-card p-8 md:p-10 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-[#5CE0D6]/60 via-[#5CE0D6]/20 to-transparent rounded-l-2xl"></div>
+
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-8">
+          <div>
+            <h4 class="text-lg font-bold text-white mb-1">Software Engineer Intern</h4>
+            <div class="flex flex-wrap items-center gap-2 mt-1">
+              <span class="text-[#5CE0D6] font-semibold text-sm">Raya Holding for Financial Investments</span>
+              <span class="hidden md:block text-gray-700">·</span>
+              <span class="text-sm text-gray-500">Cairo, Egypt</span>
+            </div>
+          </div>
+          <span class="kernel-badge whitespace-nowrap shrink-0 text-xs">Aug – Sep 2023</span>
+        </div>
+
+        <div class="space-y-5">
+          {[
+            "Built a Peer-to-Peer UDP chat application in C# .NET — each instance binds a local port and sends datagrams directly to the remote peer with no central server, using async BeginReceiveFrom callbacks to keep the WinForms UI fully responsive.",
+            "Collaborated in a 6-person Agile team with weekly sprint reviews — resolved cross-thread UI update bugs in the async socket callback layer and maintained version control via Git/GitHub throughout.",
+            "Engineered SQL Server message persistence using parameterized queries (zero SQL injection risk), with full chat history replayed from the database on session startup."
+          ].map(point => (
+            <div class="flex gap-4 group/item">
+              <div class="w-1.5 h-1.5 rounded-full bg-[#5CE0D6] mt-2 shrink-0 group-hover/item:shadow-[0_0_6px_#5CE0D6] transition-all"></div>
+              <p class="text-sm text-gray-300 leading-relaxed">{point}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="flex flex-wrap gap-2 mt-8 pt-6 border-t border-white/5">
+          {["C#", ".NET", "UDP Sockets", "SQL Server", "WinForms", "Async I/O", "Agile", "Git"].map(tech => (
+            <span class="kernel-badge text-xs px-3 py-1 bg-[#5CE0D6]/8 text-[#5CE0D6]/80 border-[#5CE0D6]/20">{tech}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Community & Leadership -->
+    <div class="animate-fade-up" style="animation-delay: 0.3s;">
+      <div class="flex items-center gap-4 mb-6">
+        <h3 class="text-xl font-bold text-white whitespace-nowrap">Community & Leadership</h3>
+        <div class="flex-1 h-px bg-white/8"></div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-5">
+        {communityItems.map((item) => (
+          <div class="glass-card p-6 hover:-translate-y-1 transition-transform duration-300 group flex gap-4">
+            <div class="font-mono text-[10px] shrink-0 mt-0.5 text-[#5CE0D6] border border-[#5CE0D6]/20 rounded px-2 py-1 h-fit">{item.icon}</div>
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold text-[#5CE0D6]/80 bg-[#5CE0D6]/10 border border-[#5CE0D6]/15">{item.role}</span>
+              </div>
+              <h4 class="text-sm font-bold text-white mb-1.5 group-hover:text-[#5CE0D6] transition-colors leading-snug">{item.title}</h4>
+              <p class="text-xs text-gray-500 leading-relaxed">{item.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</section>
